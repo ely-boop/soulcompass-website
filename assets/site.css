@@ -320,7 +320,7 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .ticker { position: relative; z-index: 2; overflow: hidden; background: var(--paper); color: var(--paper-ink); border-block: 2px solid var(--paper-ink); transform: rotate(-1.5deg); margin-inline: calc(var(--space-5) * -1); }
 .ticker-track { display: flex; width: max-content; animation: ticker var(--ticker-speed) linear infinite; }
 .ticker span { padding: var(--space-3) var(--space-4); font-family: var(--font-display); font-size: var(--size-row); text-transform: uppercase; white-space: nowrap; }
-.ticker span:nth-child(even) { color: var(--red); }
+.ticker i { flex: none; align-self: center; width: var(--space-2); height: var(--space-2); background: var(--red); transform: rotate(45deg); }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 /* Event poster hero */
@@ -331,7 +331,7 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .poster-stage .mega { margin-bottom: calc(var(--space-5) * -1); }
 .figure-slot { position: relative; z-index: 2; grid-area: 1 / 1; justify-self: end; align-self: end; width: 58%; aspect-ratio: 3 / 4; margin-top: var(--space-9); }
 .figure-slot .art-slot { height: 100%; aspect-ratio: auto; border-color: var(--line-strong); background: rgba(5, 11, 26, 0.55); }
-.brush { position: absolute; z-index: 0; inset: -14% -20% -6% -30%; width: 140%; height: 120%; color: var(--red); pointer-events: none; }
+.print-block { position: absolute; z-index: -1; inset: 10% -12% -8% 18%; color: var(--moon); opacity: 0.55; }
 .poster-words { position: relative; z-index: 3; display: grid; gap: var(--space-4); }
 .poster-side { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-4); }
 .poster-script { position: absolute; z-index: 3; left: 38%; top: 46%; }
@@ -424,3 +424,118 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .block.paper :focus-visible { outline-color: var(--paper-ink); }
 
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+/* ===================================================================
+   Home page: a magazine COVER + an editor's letter (navy).
+   The challenge page is the event POSTER (green). Same system, different pieces.
+   =================================================================== */
+:root {
+  --size-cover: clamp(78px, 24vw, 230px);
+  --badge-size: clamp(112px, 30vw, 168px);
+  --badge-speed: 28s;
+  --marquee-speed: 60s;
+  --size-dropcap: clamp(84px, 20vw, 132px);
+  --size-signature: clamp(56px, 14vw, 86px);
+  --tilt-left: -2deg;
+  --tilt-right: 2.5deg;
+  --route-num: clamp(96px, 26vw, 200px);
+}
+
+/* Cover hero: huge title, the figure stands in front of it, cover lines around it */
+.cover { position: relative; display: grid; gap: var(--space-5); padding-block: var(--space-5) var(--space-7); }
+.cover-bar { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-2); border-block: 2px solid var(--ink); }
+.cover-stage { position: relative; display: grid; justify-items: center; }
+.cover-title { grid-area: 1 / 1; z-index: 1; margin: 0; width: 100%; font-family: var(--font-display); font-weight: 400; font-size: var(--size-cover); line-height: 0.84; text-transform: uppercase; text-align: center; }
+.cover-title .line { display: block; }
+.cover-title .outline { -webkit-text-stroke-width: var(--ink-outline); }
+.cover-figure { position: relative; grid-area: 1 / 1; z-index: 2; align-self: start; width: 62%; aspect-ratio: 3 / 4; margin-top: calc(var(--size-cover) * 2.95); }
+.cover-figure .art-slot { height: 100%; aspect-ratio: auto; border-color: var(--line-strong); background: rgba(5, 11, 26, 0.6); }
+.cover-figure .ring { position: absolute; z-index: -1; width: 150%; aspect-ratio: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--moon); pointer-events: none; }
+.cover-lines { display: grid; gap: var(--space-4); }
+.cover-line { display: grid; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.cover-line b { font-family: var(--font-display); font-weight: 400; font-size: var(--size-row); line-height: 1.05; text-transform: uppercase; }
+@media (min-width: 900px) {
+  .cover { grid-template-columns: 220px 1fr 220px; column-gap: var(--space-6); }
+  .cover-bar { grid-column: 1 / -1; }
+  .cover-stage { grid-column: 1 / -1; }
+  .cover-figure { width: 34%; margin-top: calc(var(--size-cover) * 1.95); }
+  .badge { right: -30%; top: 6%; }
+  .cover-lines.left { grid-column: 1; grid-row: 3; align-self: start; }
+  .cover-words { grid-column: 2; grid-row: 3; }
+  .cover-lines.right { grid-column: 3; grid-row: 3; align-self: start; }
+}
+.cover-words { display: grid; gap: var(--space-4); justify-items: center; text-align: center; }
+.cover-words .actions { justify-content: center; }
+
+/* The round "Free beta" seal that turns slowly */
+.badge { position: absolute; z-index: 3; right: -24%; top: -10%; width: var(--badge-size); height: var(--badge-size); }
+.badge svg { width: 100%; height: 100%; animation: spin var(--badge-speed) linear infinite; }
+.badge text { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; fill: var(--ink); }
+.badge img { position: absolute; inset: 31%; width: 38%; height: 38%; }
+.badge::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--red); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* House marquee: the four houses, outlined, a slow straight band */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: var(--space-3); }
+.marquee-track { display: flex; align-items: center; width: max-content; animation: ticker var(--marquee-speed) linear infinite; }
+.marquee span { padding-inline: var(--space-5); font-family: var(--font-display); font-size: var(--size-display-2); line-height: 1; text-transform: uppercase; color: transparent; -webkit-text-stroke: var(--ink-outline-thin) var(--ink-soft); white-space: nowrap; }
+.marquee i { flex: none; width: var(--space-4); height: var(--space-4); border-radius: 50%; }
+.marquee i.health { background: var(--health); } .marquee i.relationships { background: var(--relationships); } .marquee i.attention { background: var(--attention); } .marquee i.wealth { background: var(--wealth); }
+
+/* Pull quote + symptoms (the problem) */
+.pull { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: var(--size-statement); line-height: var(--line-statement); }
+.pull .mark { display: block; margin-top: var(--space-5); font-family: var(--font-display); font-style: normal; font-size: var(--size-mega); line-height: 0.6; color: var(--red); height: 0.45em; }
+.symptoms { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.symptoms li { display: grid; grid-template-columns: var(--space-7) 1fr; gap: var(--space-3); padding-block: var(--space-4); border-top: 1px solid var(--paper-line); }
+.symptoms li::before { counter-increment: s; content: 'No. 0' counter(s); font-family: var(--font-mono); font-size: var(--size-mono); color: var(--red); padding-top: var(--space-1); }
+
+/* Bento: what you get */
+.poster.long { font-size: clamp(44px, 11vw, 104px); }
+.bento { display: grid; gap: var(--space-4); }
+.tile { position: relative; display: grid; gap: var(--space-3); align-content: end; min-height: 300px; padding: var(--space-5); border: 1px solid var(--line); overflow: hidden; }
+.tile .num { position: absolute; top: var(--space-4); right: var(--space-4); font-family: var(--font-display); font-size: var(--size-display-1); line-height: 0.8; color: transparent; -webkit-text-stroke: var(--ink-outline-thin) currentColor; }
+.tile h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--size-display-3); line-height: 1; text-transform: uppercase; }
+.tile p { color: var(--ink-soft); }
+.tile .stripe { position: absolute; top: 0; left: 0; right: 0; height: var(--space-2); }
+.tile.health { color: var(--health); } .tile.health .stripe { background: var(--health); }
+.tile.relationships { color: var(--relationships); } .tile.relationships .stripe { background: var(--relationships); }
+.tile.wealth { color: var(--wealth); } .tile.wealth .stripe { background: var(--wealth); }
+.tile h3 { color: var(--ink); }
+.tile.paper-tile { background-color: var(--paper); background-image: var(--paper-grain); border-color: var(--paper); }
+.tile.paper-tile h3 { color: var(--paper-ink); } .tile.paper-tile p { color: var(--paper-ink-soft); }
+.tile .halftone { position: absolute; inset: 0 0 auto auto; width: 60%; height: 55%; opacity: 0.35; -webkit-mask-image: linear-gradient(225deg, #000 20%, transparent 75%); mask-image: linear-gradient(225deg, #000 20%, transparent 75%); }
+@media (min-width: 900px) {
+  .bento { grid-template-columns: 1.2fr 1fr; grid-template-rows: auto auto; }
+  .bento .tile:first-child { grid-row: span 2; min-height: 560px; }
+}
+
+/* Quote cards (testers), pinned at an angle */
+.quote-card { margin: 0; padding: var(--space-5); background-color: var(--paper); background-image: var(--paper-grain); color: var(--paper-ink); display: grid; gap: var(--space-3); box-shadow: 0 var(--edge) 0 var(--night-deep); }
+.quote-card:nth-child(odd) { transform: rotate(var(--tilt-left)); }
+.quote-card:nth-child(even) { transform: rotate(var(--tilt-right)); }
+.quote-card .serif-lead { color: var(--red); }
+
+/* Route: the 3 steps as giant outlined numbers, staggered */
+.route { display: grid; gap: var(--space-5); }
+.route-step { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: end; }
+.route-step .n { font-family: var(--font-display); font-size: var(--route-num); line-height: 0.78; color: transparent; -webkit-text-stroke: var(--ink-outline) var(--moon); }
+.route-step h3 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-weight: 400; font-size: var(--size-display-3); line-height: 1; text-transform: uppercase; }
+@media (min-width: 900px) {
+  .route-step:nth-child(2) { margin-left: 18%; }
+  .route-step:nth-child(3) { margin-left: 36%; }
+}
+
+/* Editor's letter: serif body, drop cap, signature */
+.letter { max-width: 720px; margin-inline: auto; display: grid; gap: var(--space-5); }
+.letter p.body { font-family: var(--font-serif); font-size: var(--size-serif-lead); line-height: 1.3; color: var(--paper-ink); }
+.letter p.body:first-of-type::first-letter { float: left; margin: 0.06em var(--space-3) 0 0; font-family: var(--font-display); font-size: var(--size-dropcap); line-height: 0.8; color: var(--red); }
+.signature { font-family: var(--font-script); font-size: var(--size-signature); line-height: 1; color: var(--red); transform: rotate(var(--tilt-script)); }
+.letter-head { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-2); border-block: 2px solid var(--paper-ink); }
+
+/* Challenge ad (the red band on Home) */
+.ad { display: grid; gap: var(--space-5); align-items: center; }
+.ad .mega { color: transparent; -webkit-text-stroke: var(--ink-outline) var(--ink); }
+.ad .button.primary { background: var(--ink); color: var(--text-on-ink); box-shadow: 0 var(--edge) 0 var(--red-shadow); }
+@media (min-width: 900px) { .ad { grid-template-columns: auto 1fr; column-gap: var(--space-7); } }
+
+@media (prefers-reduced-motion: reduce) { .badge svg, .marquee-track { animation: none; } }

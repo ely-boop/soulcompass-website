@@ -25,125 +25,149 @@
 </header>
 
 <main id="main">
-  <!-- 1. Header -->
-  <div class="wrap hero">
-    <div class="hero-art" aria-hidden="true">
-      <div class="moon"></div>
-      <svg class="ridges" viewBox="0 0 390 100" preserveAspectRatio="none"><path class="r1" d="M0 46 L40 30 L78 44 L120 18 L160 40 L196 28 L236 46 L280 22 L320 38 L356 26 L390 36 V100 H0 Z"/><path class="r2" d="M0 64 L52 48 L96 62 L150 42 L200 60 L246 50 L300 66 L344 52 L390 60 V100 H0 Z"/><path class="r3" d="M0 82 L60 72 L120 84 L190 70 L260 82 L330 74 L390 80 V100 H0 Z"/></svg>
+  <!-- 1. The cover -->
+  <div class="wrap cover">
+    <div class="cover-bar">
+      <p class="mono">Soul Compass · Issue 01</p>
+      <p class="mono">Free beta · 2026</p>
     </div>
-    <div class="hero-words">
-      <p class="eyebrow">Free beta · Health · Relationships · Attention · Wealth</p>
-      <div class="title-combo">
-        <h1 class="hero-title grit">Finally, make your moves.</h1>
+
+    <div class="cover-stage">
+      <h1 class="cover-title"><span class="line outline">Finally,</span><span class="line grit">Make your</span><span class="line grit">moves.</span></h1>
+      <div class="cover-figure">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="96" stroke-width="1"/><circle cx="100" cy="100" r="88" stroke-width="0.5" stroke-dasharray="1 3"/><circle cx="100" cy="100" r="70" stroke-width="0.6"/><path d="M100 0v24M100 176v24M0 100h24M176 100h24" stroke-width="1.2"/><path d="M100 30l7 70-7 70-7-70z" fill="currentColor" opacity="0.18" stroke-width="0.6"/></svg>
+        <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 160 160"><defs><path id="ring" d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0"/></defs><text><textPath href="#ring">Soul Compass · Free beta · Make your moves · </textPath></text></svg>
+        <img src="assets/compass-mark.svg" alt="">
       </div>
-      <p class="lead">Soul Compass is the free app that turns everything you're capable of into clear projects and small daily steps, so the things you've talked about for years finally exist.</p>
+        <div class="art-slot" data-slot="home-cover-figure"><p class="small">[Art: original Soul Compass hero, full figure]</p></div>
+      </div>
+    </div>
+
+    <div class="cover-lines left">
+      <p class="mono red-text">In this issue</p>
+      <div class="cover-line"><span class="mono">01</span><b>See what matters most</b></div>
+      <div class="cover-line"><span class="mono">02</span><b>Turn it into one clear project</b></div>
+      <div class="cover-line"><span class="mono">03</span><b>Make small moves every day</b></div>
+    </div>
+
+    <div class="cover-words">
+      <p class="serif-lead">Soul Compass is the free app that turns everything you're capable of into clear projects and small daily steps, so the things you've talked about for years finally exist.</p>
       <div class="actions">
         <a class="button primary" href="https://app.soulcompass.online">Create your Soul Compass</a>
         <a class="button ghost" href="moves/">Join the 2027 challenge →</a>
       </div>
     </div>
+
+    <div class="cover-lines right">
+      <p class="mono red-text">Also inside</p>
+      <a class="cover-line" href="moves/" style="text-decoration:none"><span class="mono">p. 07 · Free challenge</span><b>2027: Make Your Moves →</b></a>
+      <div class="cover-line"><span class="mono">Four houses</span><b>Health · Relationships · Attention · Wealth</b></div>
+      <div class="cover-line"><span class="mono">Issue 01</span><div class="barcode" aria-hidden="true"></div></div>
+    </div>
   </div>
 
-  <!-- Art slot: a real person, calm and focused, with the app open. -->
-  <div class="wrap">
-    <div class="art-slot wide" data-slot="home-hero-photo"><p class="small">[Photo: a real person, calm and focused, with the app open]</p></div>
-  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Health</span><i class="health"></i><span>Relationships</span><i class="relationships"></i><span>Attention</span><i class="attention"></i><span>Wealth</span><i class="wealth"></i>
+    <span>Health</span><i class="health"></i><span>Relationships</span><i class="relationships"></i><span>Attention</span><i class="attention"></i><span>Wealth</span><i class="wealth"></i>
+    <span>Health</span><i class="health"></i><span>Relationships</span><i class="relationships"></i><span>Attention</span><i class="attention"></i><span>Wealth</span><i class="wealth"></i>
+    <span>Health</span><i class="health"></i><span>Relationships</span><i class="relationships"></i><span>Attention</span><i class="attention"></i><span>Wealth</span><i class="wealth"></i>
+  </div></div>
 
-  <!-- 2. The problem -->
-  <section class="wrap" style="margin-top: var(--space-8)">
-    <div class="split">
-      <div class="section-head">
-        <p class="eyebrow red">The problem</p>
-        <h2 class="display-2 grit">Done being the one with “so much potential” and so little to show for it?</h2>
+  <!-- 2. The problem: pull quote on paper -->
+  <section class="block paper" style="margin-top: var(--space-7)">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="mono red-text">p. 02 · The problem</p>
+        <h2 class="pull"><span class="mark" aria-hidden="true">“</span>Done being the one with “so much potential” and so little to show for it?</h2>
       </div>
       <div class="stack">
         <p class="lead">You're talented. You're willing to work hard. But your time and energy are spread across so many things that nothing really grows.</p>
-        <ul class="dash-list">
+        <ul class="symptoms">
           <li>Another year goes by, and your life looks pretty much the same.</li>
           <li>Your best ideas live in a notes app and never get started.</li>
           <li>You scroll through other people living their dreams while yours stays on hold.</li>
           <li>And slowly you start to doubt that you can actually steer your own life.</li>
         </ul>
-        <p>I used to tell myself, “Well, I guess this is how it goes: potential, bottled up until it rots.” I'm done with that. You can be too.</p>
+        <p class="stamp">I'm done with that. You can be too.</p>
+        <p class="lead">I used to tell myself, “Well, I guess this is how it goes: potential, bottled up until it rots.”</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. What you get -->
-  <section class="wrap">
-    <div class="section-head text">
-      <p class="eyebrow red">What you get</p>
-      <h2 class="display-2 grit">Everything you're capable of, turned into a plan you'll actually follow.</h2>
-    </div>
-    <div class="trio">
-      <div class="feature health">
-        <h3>See what matters most</h3>
-        <p>Answer simple questions about the four areas of your life (health, relationships, attention and wealth) and get a clear picture of where you want to go.</p>
+  <!-- 3. What you get: bento -->
+  <section class="block night">
+    <div class="wrap stack-lg">
+      <div class="poster-top">
+        <h2 class="poster long grit">Everything you're capable of,<br><span class="outline">turned into a plan</span><br>you'll actually follow.</h2>
       </div>
-      <div class="feature relationships">
-        <h3>Turn it into one clear project</h3>
-        <p>The Project Builder walks you step by step from “I want to…” to a project with a finish line and a map of chapters you can actually see.</p>
-      </div>
-      <div class="feature wealth">
-        <h3>Make small moves every day</h3>
-        <p>Take one small step at a time, and start each day by remembering <em>why</em> you're doing it. Stop wasting your most precious asset, your time, on scrolling and shiny new ideas.</p>
+      <p class="mono red-text">p. 03 · What you get</p>
+      <div class="bento">
+        <div class="tile health"><span class="stripe"></span><span class="num">01</span><div class="halftone" aria-hidden="true"></div><h3>See what matters most</h3><p>Answer simple questions about the four areas of your life (health, relationships, attention and wealth) and get a clear picture of where you want to go.</p></div>
+        <div class="tile relationships paper-tile"><span class="stripe"></span><span class="num">02</span><h3>Turn it into one clear project</h3><p>The Project Builder walks you step by step from “I want to…” to a project with a finish line and a map of chapters you can actually see.</p></div>
+        <div class="tile wealth"><span class="stripe"></span><span class="num">03</span><h3>Make small moves every day</h3><p>Take one small step at a time, and start each day by remembering <em>why</em> you're doing it. Stop wasting your most precious asset, your time, on scrolling and shiny new ideas.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 4. The guide -->
-  <section class="wrap">
-    <div class="split">
-      <div class="art-slot" data-slot="home-ely-photo"><p class="small">[Photo: Ely]</p></div>
+  <section class="block deep">
+    <div class="wrap split">
       <div class="stack">
-        <p class="eyebrow red">The guide</p>
-        <h2 class="display-2 grit">Everybody tells you to live your best life. Nobody tells you how.</h2>
-        <p class="lead">I feel you. You just want all the time and effort you put in to finally add up to something.</p>
+        <p class="mono red-text">p. 04 · The guide</p>
+        <h2 class="statement">Everybody tells you to live your best life. <em>Nobody tells you how.</em></h2>
+        <p class="serif-lead">I feel you. You just want all the time and effort you put in to finally add up to something.</p>
         <p class="soft">I spent ten years making YouTube videos and helped grow Pursuit of Wonder from 1.6 million to 3 million subscribers. Then I built Soul Compass from scratch, with no coding experience, using its own method: one project, small daily steps, documented in public.</p>
-        <div class="quotes">
-          <blockquote class="box"><p class="placeholder">[Tester quote 1]</p><p class="small">— [first name]</p></blockquote>
-          <blockquote class="box"><p class="placeholder">[Tester quote 2]</p><p class="small">— [first name]</p></blockquote>
-        </div>
+      </div>
+      <div class="stack-lg" style="padding-top: var(--space-6)">
+        <blockquote class="quote-card"><p class="serif-lead">“[Tester quote 1]”</p><p class="mono">— [first name]</p></blockquote>
+        <blockquote class="quote-card"><p class="serif-lead">“[Tester quote 2]”</p><p class="mono">— [first name]</p></blockquote>
       </div>
     </div>
   </section>
 
-  <!-- 5. How it works -->
-  <section class="wrap">
-    <div class="section-head">
-      <p class="eyebrow red">3 steps</p>
-      <h2 class="display-1 grit">How it works</h2>
-    </div>
-    <ol class="rows">
-      <li><span class="num">01</span><div class="body"><h3>Create your Soul Compass</h3><p>Answer a 10-minute intro and see what matters most to you right now.</p></div></li>
-      <li><span class="num">02</span><div class="body"><h3>Build your project</h3><p>Turn it into one clear project with a finish line and a map.</p></div></li>
-      <li><span class="num">03</span><div class="body"><h3>Make your moves</h3><p>Take small daily steps and watch it add up.</p></div></li>
-    </ol>
-    <div class="actions" style="margin-top: var(--space-6)">
-      <a class="button primary" href="https://app.soulcompass.online">Create your Soul Compass</a>
-    </div>
-  </section>
-
-  <!-- 6. Why I built Soul Compass -->
-  <section class="wrap">
-    <div class="text stack">
-      <p class="eyebrow red">Why I built Soul Compass</p>
-      <p class="lead">I know you want to be someone whose life actually shows what you're capable of. To get there, you need a clear picture of what matters most and a project you'll actually see through.</p>
-      <p class="soft">The problem is that your time and energy are spread across so many things that nothing really grows, and that leaves you feeling stuck and quietly behind. I believe nobody's potential should rot in a notes app. I've lived the gap between “so much potential” and real results, which is why I built Soul Compass.</p>
-      <p class="soft">Here's how it works: create your Soul Compass, build one clear project, and make small moves every day.</p>
-      <p class="soft">So create your Soul Compass today. Or, if you'd rather start with others, join the free 2027: Make Your Moves Challenge. Then you can stop watching another year go by the same way. The things you've talked about for years finally exist, and a year from now, you've gone from “the one with so much potential” to the one everyone asks, “How did you do all that?”</p>
-      <p class="lead">And all you can think is, “Thank god I started.”</p>
+  <!-- 5. How it works: the route -->
+  <section class="block night">
+    <div class="wrap stack-lg">
+      <div class="poster-top">
+        <h2 class="poster grit">How it works</h2>
+        <p class="mono red-text" style="text-align:right">p. 05<br>3 steps</p>
+      </div>
+      <div class="route">
+        <div class="route-step"><span class="n">1</span><div><h3>Create your Soul Compass</h3><p class="soft">Answer a 10-minute intro and see what matters most to you right now.</p></div></div>
+        <div class="route-step"><span class="n">2</span><div><h3>Build your project</h3><p class="soft">Turn it into one clear project with a finish line and a map.</p></div></div>
+        <div class="route-step"><span class="n">3</span><div><h3>Make your moves</h3><p class="soft">Take small daily steps and watch it add up.</p></div></div>
+      </div>
+      <div class="actions"><a class="button primary" href="https://app.soulcompass.online">Create your Soul Compass</a></div>
     </div>
   </section>
 
-  <!-- 7. Challenge banner -->
-  <section class="wrap">
-    <div class="banner">
-      <div class="dots" aria-hidden="true"><i class="health"></i><i class="relationships"></i><i class="attention"></i><i class="wealth"></i></div>
-      <p class="eyebrow red">Free · 8 weeks · Starts Saturday, January 2</p>
-      <h2 class="display-2 grit">2027: Make Your Moves Challenge</h2>
-      <p class="lead">A free 8-week challenge. Pick one project that matters, and finish it by February 27. Eight weeks is about the time a new habit needs to stick.</p>
-      <div class="actions"><a class="button primary" href="moves/">Join the free challenge</a></div>
+  <!-- 6. Why I built Soul Compass: the editor's letter -->
+  <section class="block paper">
+    <div class="wrap">
+      <article class="letter">
+        <div class="letter-head"><p class="mono">p. 06 · A letter from the builder</p><p class="mono">Bonn, Germany</p></div>
+        <h2 class="poster">Why I built<br>Soul Compass</h2>
+        <p class="body">I know you want to be someone whose life actually shows what you're capable of. To get there, you need a clear picture of what matters most and a project you'll actually see through.</p>
+        <p class="body">The problem is that your time and energy are spread across so many things that nothing really grows, and that leaves you feeling stuck and quietly behind. I believe nobody's potential should rot in a notes app. I've lived the gap between “so much potential” and real results, which is why I built Soul Compass.</p>
+        <p class="body">Here's how it works: create your Soul Compass, build one clear project, and make small moves every day.</p>
+        <p class="body">So create your Soul Compass today. Or, if you'd rather start with others, join the free 2027: Make Your Moves Challenge. Then you can stop watching another year go by the same way. The things you've talked about for years finally exist, and a year from now, you've gone from “the one with so much potential” to the one everyone asks, “How did you do all that?”</p>
+        <p class="body"><em>And all you can think is, “Thank god I started.”</em></p>
+        <p class="signature">Ely</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7. Challenge ad: the one red band -->
+  <section class="block red">
+    <div class="wrap ad">
+      <p class="mega" aria-hidden="true">2027</p>
+      <div class="stack">
+        <p class="mono">p. 07 · Free 8-week challenge · Starts Saturday, January 2</p>
+        <h2 class="poster grit">Make Your Moves Challenge</h2>
+        <p class="serif-lead">A free 8-week challenge. Pick one project that matters, and finish it by February 27. Eight weeks is about the time a new habit needs to stick.</p>
+        <div class="actions"><a class="button primary" href="moves/">Join the free challenge</a></div>
+      </div>
     </div>
   </section>
 </main>
