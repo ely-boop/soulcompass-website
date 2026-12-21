@@ -432,7 +432,10 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 :root {
   --size-cover: clamp(78px, 24vw, 176px);
   --cover-line: 0.9;
-  --star-stop: 0.42em;
+  --o-rays-size: 4.6em;
+  --o-rays-shift: 0em;
+  --o-rays-tilt: 0deg;
+  --o-gap: 0.09em;
   --marquee-speed: 60s;
   --size-dropcap: clamp(84px, 20vw, 132px);
   --size-signature: clamp(56px, 14vw, 86px);
@@ -448,7 +451,11 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .cover-stage { position: relative; display: grid; justify-items: center; isolation: isolate; }
 .cover-title { grid-area: 1 / 1; z-index: 1; margin: var(--space-5) 0 0; width: 100%; font-family: var(--font-display); font-weight: 400; font-size: var(--size-cover); line-height: var(--cover-line); text-transform: uppercase; text-align: center; }
 .cover-title .line { display: block; }
-.star-stop { display: inline-block; width: var(--star-stop); height: var(--star-stop); margin-left: 0.04em; vertical-align: 0; }
+/* The O in MOVES is the middle of the compass: the star sits behind every letter, and a background-colored copy of the O
+   (with a thick outline) covers the star's middle, so the hole has the exact shape of the O plus a small gap. */
+.o-wrap { position: relative; display: inline-block; }
+.o-hole { position: absolute; left: 0; top: 0; z-index: -1; color: var(--navy-900); -webkit-text-stroke: var(--o-gap) var(--navy-900); paint-order: stroke fill; }
+.o-rays { position: absolute; z-index: -2; left: 50%; top: calc(50% + var(--o-rays-shift)); width: var(--o-rays-size); height: var(--o-rays-size); max-width: none; transform: translate(-50%, -50%) rotate(var(--o-rays-tilt)); pointer-events: none; }
 .cover-title .outline { -webkit-text-stroke-width: var(--ink-outline); }
 .cover-lines { display: grid; gap: var(--space-4); }
 .cover-line { display: grid; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--line); }
