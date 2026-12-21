@@ -450,7 +450,6 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .cover-title .outline { -webkit-text-stroke-width: var(--ink-outline); }
 .cover-figure { position: relative; grid-area: 1 / 1; z-index: 2; align-self: start; width: 62%; aspect-ratio: 3 / 4; margin-top: calc(var(--size-cover) * 2.95); }
 .cover-figure .art-slot { height: 100%; aspect-ratio: auto; border-color: var(--line-strong); background: rgba(5, 11, 26, 0.6); }
-.cover-figure .ring { position: absolute; z-index: -1; width: 150%; aspect-ratio: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--moon); pointer-events: none; }
 .cover-lines { display: grid; gap: var(--space-4); }
 .cover-line { display: grid; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--line); }
 .cover-line b { font-family: var(--font-display); font-weight: 400; font-size: var(--size-row); line-height: 1.05; text-transform: uppercase; }
