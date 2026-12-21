@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're in · 2027: Make Your Moves Challenge</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06120C">
+<link rel="icon" href="../../assets/compass-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="crew">
+<svg class="ground" aria-hidden="true" preserveAspectRatio="none"><filter id="paint"><feTurbulence type="fractalNoise" baseFrequency="0.007 0.012" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0.93  0 0 0 0 0.89  0 0 0 0 0.8  0 0 0 0.09 -0.02"/></filter><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.93  0 0 0 0 0.89  0 0 0 0 0.8  0 0 0 0.13 0"/></filter><rect width="100%" height="100%" filter="url(#paint)"/><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+<div class="page">
+<header class="wrap top">
+  <a class="brand" href="/"><img src="../../assets/compass-mark.svg" alt="">Soul Compass</a>
+</header>
+<main class="wrap hero" id="main">
+  <div class="hero-words" data-state="wait" hidden>
+    <p class="eyebrow red">2027: Make Your Moves Challenge</p>
+    <h1 class="display-1 grit">One moment…</h1>
+  </div>
+  <div class="hero-words" data-state="ok" hidden>
+    <p class="eyebrow red">2027: Make Your Moves Challenge</p>
+    <h1 class="display-1 grit">You're in.</h1>
+    <p class="lead">Your email is confirmed. The calendar invite and the kickoff link are on their way to your inbox.</p>
+    <p class="soft">While you wait: create your Soul Compass now, so you're ready on January 2.</p>
+    <div class="actions"><a class="button primary" href="https://app.soulcompass.online">Create your Soul Compass</a></div>
+  </div>
+  <div class="hero-words" data-state="bad" hidden>
+    <p class="eyebrow red">2027: Make Your Moves Challenge</p>
+    <h1 class="display-1 grit">That link didn't work.</h1>
+    <p class="lead">It may be old or already used. Sign up again, and we'll send you a fresh one.</p>
+    <div class="actions"><a class="button primary" href="/moves/#join">Sign up again</a></div>
+  </div>
+  <div class="hero-words" data-state="unsubscribed" hidden>
+    <p class="eyebrow red">2027: Make Your Moves Challenge</p>
+    <h1 class="display-1 grit">You're unsubscribed.</h1>
+    <p class="lead">You won't get any more challenge emails. Your Soul Compass account (if you have one) stays as it is.</p>
+    <div class="actions"><a class="button ghost" href="/">Back to Soul Compass</a></div>
+  </div>
+</main>
+<footer class="wrap">
+  <nav aria-label="Footer">
+    <a href="https://app.soulcompass.online/#/privacy">Privacy policy</a>
+    <a href="https://app.soulcompass.online/#/impressum">Impressum</a>
+    <a href="mailto:contact@soulcompass.online">Contact</a>
+  </nav>
+</footer>
+</div>
+<script>
+  // The email links open this page: ?t=CODE confirms, ?u=CODE unsubscribes. The page sends the code itself,
+  // so email scanners that "click" links can't confirm anyone. ?state=... shows a message directly.
+  (function () {
+    var endpoint = 'https://hhmwuwcdclxbckgaofxw.supabase.co/functions/v1/challenge-signup'
+    var params = new URLSearchParams(location.search)
+    function show(state) {
+      document.querySelectorAll('[data-state]').forEach(function (el) { el.hidden = el.getAttribute('data-state') !== state })
+    }
+    var token = params.get('t') || params.get('u')
+    if (!token) return show(params.get('state') === 'unsubscribed' ? 'unsubscribed' : params.get('state') === 'bad' ? 'bad' : 'ok')
+    var action = params.get('t') ? 'confirm' : 'unsubscribe'
+    show('wait')
+    fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: action, token: token }) })
+      .then(function (r) { show(r.ok ? (action === 'confirm' ? 'ok' : 'unsubscribed') : 'bad') })
+      .catch(function () { show('bad') })
+      .then(function () { history.replaceState(null, '', location.pathname) })
+  })()
+</script>
+</body>
+</html>
