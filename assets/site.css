@@ -430,10 +430,9 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
    The challenge page is the event POSTER (green). Same system, different pieces.
    =================================================================== */
 :root {
-  --size-cover: clamp(78px, 24vw, 230px);
-  --cover-line: 0.98;
-  --twinkle-size: 0.5em;
-  --twinkle-speed: 3.6s;
+  --size-cover: clamp(78px, 24vw, 176px);
+  --cover-line: 0.9;
+  --star-stop: 0.42em;
   --marquee-speed: 60s;
   --size-dropcap: clamp(84px, 20vw, 132px);
   --size-signature: clamp(56px, 14vw, 86px);
@@ -449,9 +448,7 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .cover-stage { position: relative; display: grid; justify-items: center; isolation: isolate; }
 .cover-title { grid-area: 1 / 1; z-index: 1; margin: var(--space-5) 0 0; width: 100%; font-family: var(--font-display); font-weight: 400; font-size: var(--size-cover); line-height: var(--cover-line); text-transform: uppercase; text-align: center; }
 .cover-title .line { display: block; }
-.twinkle-word { position: relative; display: inline-block; }
-.twinkle { position: absolute; left: calc(var(--twinkle-size) * -0.55); top: calc(var(--twinkle-size) * -0.45); width: var(--twinkle-size); height: var(--twinkle-size); filter: drop-shadow(0 0 10px rgba(237, 228, 207, 0.45)); animation: twinkle var(--twinkle-speed) ease-in-out infinite; }
-@keyframes twinkle { 0%, 100% { transform: scale(0.82) rotate(0deg); opacity: 0.85; } 50% { transform: scale(1.08) rotate(12deg); opacity: 1; } }
+.star-stop { display: inline-block; width: var(--star-stop); height: var(--star-stop); margin-left: 0.04em; vertical-align: 0; }
 .cover-title .outline { -webkit-text-stroke-width: var(--ink-outline); }
 .cover-lines { display: grid; gap: var(--space-4); }
 .cover-line { display: grid; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--line); }
@@ -531,4 +528,4 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .ad .button.primary { background: var(--ink); color: var(--text-on-ink); box-shadow: 0 var(--edge) 0 var(--red-shadow); }
 @media (min-width: 900px) { .ad { grid-template-columns: auto 1fr; column-gap: var(--space-7); } }
 
-@media (prefers-reduced-motion: reduce) { .marquee-track, .twinkle { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
