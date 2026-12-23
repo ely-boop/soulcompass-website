@@ -1,7 +1,14 @@
 // The challenge sign-up form. Sends first name + email + consent to our server function in Frankfurt.
 // The server function stores it and sends the "please confirm" email (double opt-in).
-// Your own finish line: 8 weeks from today, written into every [data-finish] spot. Nothing is saved or sent.
+// The big year on the cover. From December 1 it shows the next year, all by itself. Without JavaScript, the year in the page shows.
 (function () {
+  var now = new Date()
+  var year = now.getFullYear() + (now.getMonth() === 11 ? 1 : 0)
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = year })
+})()
+
+// Your own finish line: 8 weeks from today, written into every [data-finish] spot. Nothing is saved or sent.
+;(function () {
   var end = new Date()
   end.setDate(end.getDate() + 56)
   document.querySelectorAll('[data-finish]').forEach(function (el) {
