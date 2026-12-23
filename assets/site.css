@@ -247,6 +247,7 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 
   --size-mega: clamp(120px, 42vw, 340px);
   --size-poster: clamp(58px, 17vw, 150px);
+  --size-cover-title: clamp(96px, 33.5vw, 184px);
   --size-statement: clamp(44px, 11vw, 92px);
   --size-serif-lead: clamp(24px, 5.4vw, 34px);
   --size-mono: 12px;
@@ -330,19 +331,19 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .poster-stage .poster-type { position: relative; z-index: 1; grid-area: 1 / 1; }
 .art-slot.video { aspect-ratio: 16 / 9; }
 .poster-stage .mega { margin-bottom: calc(var(--space-5) * -1); }
-.figure-slot { position: relative; z-index: 2; grid-area: 1 / 1; justify-self: end; align-self: end; width: 58%; aspect-ratio: 3 / 4; margin-top: var(--space-9); }
-.figure-slot .art-slot { height: 100%; aspect-ratio: auto; border-color: var(--line-strong); background: rgba(5, 11, 26, 0.55); }
-.print-block { position: absolute; z-index: -1; inset: 10% -12% -8% 18%; color: var(--moon); opacity: 0.55; }
+.poster-stage .poster { font-size: var(--size-cover-title); }
 .poster-words { position: relative; z-index: 3; display: grid; gap: var(--space-4); }
 .poster-side { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-4); }
-.poster-script { position: absolute; z-index: 3; left: 38%; top: 46%; }
+.poster-script { z-index: 3; justify-self: end; margin-top: var(--space-2); }
 @media (min-width: 900px) {
+  :root { --size-cover-title: clamp(130px, 14.4vw, 172px); }
   .poster-hero { grid-template-columns: 1fr 220px; column-gap: var(--space-7); align-items: end; }
   .poster-top { grid-column: 1 / -1; }
   .poster-stage { grid-column: 1; grid-row: 2; }
   .poster-side { grid-column: 2; grid-row: 2; grid-template-columns: 1fr; align-self: end; }
   .poster-words { grid-column: 1; grid-row: 3; max-width: var(--width-text); }
-  .figure-slot { width: 46%; margin-top: 0; }
+  .phone-only { display: none; }
+  .poster-script { position: absolute; right: 8%; bottom: 8%; margin: 0; }
 }
 
 /* Numbered columns (the 3 steps) */
