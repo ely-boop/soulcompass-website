@@ -328,6 +328,8 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .poster-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); }
 .poster-stage { position: relative; display: grid; }
 .poster-stage .poster-type { position: relative; z-index: 1; grid-area: 1 / 1; }
+.poster-stage .mega.today { font-size: calc(var(--size-mega) * 0.86); }
+.art-slot.video { aspect-ratio: 16 / 9; }
 .poster-stage .mega { margin-bottom: calc(var(--space-5) * -1); }
 .figure-slot { position: relative; z-index: 2; grid-area: 1 / 1; justify-self: end; align-self: end; width: 58%; aspect-ratio: 3 / 4; margin-top: var(--space-9); }
 .figure-slot .art-slot { height: 100%; aspect-ratio: auto; border-color: var(--line-strong); background: rgba(5, 11, 26, 0.55); }

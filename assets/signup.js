@@ -1,6 +1,17 @@
 // The challenge sign-up form. Sends first name + email + consent to our server function in Frankfurt.
 // The server function stores it and sends the "please confirm" email (double opt-in).
+// Your own finish line: 8 weeks from today, written into every [data-finish] spot. Nothing is saved or sent.
 (function () {
+  var end = new Date()
+  end.setDate(end.getDate() + 56)
+  document.querySelectorAll('[data-finish]').forEach(function (el) {
+    var long = el.getAttribute('data-finish') === 'line'
+    var day = end.toLocaleDateString('en-US', long ? { month: 'long', day: 'numeric' } : { month: 'short', day: 'numeric' })
+    el.textContent = long ? 'Start today, and your finish line is ' + day + '.' : day
+  })
+})()
+
+;(function () {
   var endpoint = 'https://hhmwuwcdclxbckgaofxw.supabase.co/functions/v1/challenge-signup'
   var form = document.getElementById('signup')
   if (!form) return
@@ -33,7 +44,7 @@
         done.className = 'form-done'
         done.setAttribute('role', 'status')
         done.innerHTML = '<p class="eyebrow red">Almost there</p><h3 class="display-3 grit">Check your inbox</h3>' +
-          '<p class="soft">We sent an email to <strong></strong>. Tap the button in it to confirm. Then you get the calendar invite and the kickoff link.</p>' +
+          '<p class="soft">We sent an email to <strong></strong>. Tap the button in it to confirm. Then your 8 weeks start.</p>' +
           '<p class="small">Nothing there in 5 minutes? Check your spam folder, or write to contact@soulcompass.online.</p>'
         done.querySelector('strong').textContent = email
         form.replaceWith(done)
