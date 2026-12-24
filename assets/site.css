@@ -204,7 +204,8 @@ section { padding-block: var(--space-8); border-top: 1px solid var(--line); }
 .faq details p { padding-bottom: var(--space-4); color: var(--ink-soft); }
 
 /* Sign-up form */
-.signup { display: grid; gap: var(--space-4); padding: var(--space-5); border: 1px solid var(--line-strong); background: var(--fill-subtle); }
+.signup[hidden] { display: none; }
+.signup:not([hidden]) { display: grid; gap: var(--space-4); padding: var(--space-5); border: 1px solid var(--line-strong); background: var(--fill-subtle); }
 .field { display: grid; gap: var(--space-2); }
 .field input { min-height: var(--button-height); padding: 0 var(--space-4); border-radius: var(--radius-input); border: 1px solid var(--line-strong); background: var(--fill-subtle); color: var(--ink); font: inherit; font-size: var(--size-lead); }
 .field input:focus { outline: none; border-color: var(--ink); }
@@ -289,7 +290,7 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .block.paper .eyebrow, .block.paper .small { color: var(--paper-ink-soft); }
 .block.paper .soft, .block.paper .lead { color: var(--paper-ink-soft); }
 .block.paper strong { color: var(--paper-ink); }
-.block.paper a { color: var(--paper-ink); }
+.block.paper a:not(.button) { color: var(--paper-ink); }
 
 /* Type: the new voices */
 .mono { font-family: var(--font-mono); font-size: var(--size-mono); letter-spacing: var(--tracking-mono); text-transform: uppercase; }

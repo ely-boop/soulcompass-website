@@ -58,14 +58,6 @@
 
   <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>8 weeks</span><i aria-hidden="true"></i><span>Free</span><i aria-hidden="true"></i><span>Start any day</span><i aria-hidden="true"></i><span>One project</span><i aria-hidden="true"></i><span>Small daily moves</span><i aria-hidden="true"></i><span>8 weeks</span><i aria-hidden="true"></i><span>Free</span><i aria-hidden="true"></i><span>Start any day</span><i aria-hidden="true"></i><span>One project</span><i aria-hidden="true"></i><span>Small daily moves</span><i aria-hidden="true"></i><span>8 weeks</span><i aria-hidden="true"></i><span>Free</span><i aria-hidden="true"></i><span>Start any day</span><i aria-hidden="true"></i><span>One project</span><i aria-hidden="true"></i><span>Small daily moves</span><i aria-hidden="true"></i><span>8 weeks</span><i aria-hidden="true"></i><span>Free</span><i aria-hidden="true"></i><span>Start any day</span><i aria-hidden="true"></i><span>One project</span><i aria-hidden="true"></i><span>Small daily moves</span><i aria-hidden="true"></i><span>8 weeks</span><i aria-hidden="true"></i><span>Free</span><i aria-hidden="true"></i><span>Start any day</span><i aria-hidden="true"></i><span>One project</span><i aria-hidden="true"></i><span>Small daily moves</span><i aria-hidden="true"></i><span>8 weeks</span><i aria-hidden="true"></i><span>Free</span><i aria-hidden="true"></i><span>Start any day</span><i aria-hidden="true"></i><span>One project</span><i aria-hidden="true"></i><span>Small daily moves</span><i aria-hidden="true"></i><span>8 weeks</span><i aria-hidden="true"></i><span>Free</span><i aria-hidden="true"></i><span>Start any day</span><i aria-hidden="true"></i><span>One project</span><i aria-hidden="true"></i><span>Small daily moves</span><i aria-hidden="true"></i><span>8 weeks</span><i aria-hidden="true"></i><span>Free</span><i aria-hidden="true"></i><span>Start any day</span><i aria-hidden="true"></i><span>One project</span><i aria-hidden="true"></i><span>Small daily moves</span><i aria-hidden="true"></i></div></div>
 
-  <!-- 1b. The invite video (self-hosted: no YouTube, no trackers). Swap the art slot for a <video controls preload="none" poster="..."> -->
-  <section class="block night">
-    <div class="wrap stack">
-      <p class="mono red-text">Press play · A personal invite</p>
-      <div class="art-slot video" data-slot="moves-invite-video"><p class="small">[Video: Ely invites you to the challenge]</p></div>
-    </div>
-  </section>
-
   <!-- 2. The problem: a statement on paper -->
   <section class="block paper" style="margin-top: var(--space-7)">
     <div class="wrap stack-lg">
@@ -163,7 +155,7 @@
           <p class="mono" style="text-align:right">Crew card · No. 001</p>
         </div>
         <div class="card-grid">
-          <div class="art-slot" data-slot="moves-ely-poster"><img src="../assets/photos/ely-poster.webp" width="960" height="1280" loading="lazy" alt="Ely outdoors under a cloudy sky, looking off to the side"></div>
+          <div class="art-slot" data-slot="moves-ely-poster"><img src="../assets/photos/ely-card.webp" width="960" height="1280" loading="lazy" alt="Ely smiling, seen through a spyglass"></div>
           <div class="stack">
             <h2 class="poster">Hi,<br>I'm Ely.</h2>
             <p class="serif-lead">For years, I was the one with “so much potential”: a head full of ideas, and so little to show for most of them. Everybody online kept saying “live your best life.” Nobody said how. So I built the how.</p>
@@ -174,7 +166,6 @@
               <div class="stat"><span class="mono">Coding experience</span><b>None (until this app)</b></div>
             </div>
             <p style="color: var(--paper-ink-soft)">I spent ten years making YouTube videos and helped grow Pursuit of Wonder from 1.6 million to 3 million subscribers. Then I built Soul Compass from scratch, with no coding experience, using the exact method in this challenge: one project, small daily steps, documented in public.</p>
-            <blockquote class="frame" style="margin:0"><p class="serif-lead" style="color: var(--red)">“[Tester quote]”</p><p class="mono">— [first name]</p></blockquote>
             <div class="barcode" aria-hidden="true"></div>
           </div>
         </div>
@@ -247,12 +238,19 @@
   <section class="block paper" id="join">
     <div class="wrap split">
       <div class="stack">
-        <p class="mono red-text">Last page · Free · Start today</p>
+        <p class="mono red-text">Last page · Free</p>
         <h2 class="poster">Finally,<br>make your<br><span class="red-text">moves.</span></h2>
-        <p class="serif-lead">Sign up below. You'll get an email to confirm. Then your 8 weeks start.</p>
+        <p class="serif-lead">One project. Small daily moves. Your 8 weeks start the day you join.</p>
         <p class="mono"><span data-finish="line">Free · Start any day</span></p>
       </div>
-      <form class="signup" id="signup" novalidate>
+      <!-- Until the challenge emails are switched on: this box shows and the form is hidden. To open sign-up: delete the box and the word "hidden". -->
+      <div class="form-done">
+        <p class="eyebrow red">Sign-up opens soon</p>
+        <h3 class="display-3 grit">Start with your compass</h3>
+        <p class="soft">The challenge opens in a few days. You can make your Soul Compass today, so you're ready to pick your project.</p>
+        <div class="actions"><a class="button primary" href="https://app.soulcompass.online">Create your Soul Compass</a></div>
+      </div>
+      <form class="signup" id="signup" novalidate hidden>
         <label class="field"><span class="eyebrow">First name</span><input name="first_name" autocomplete="given-name" maxlength="60" required></label>
         <label class="field"><span class="eyebrow">Email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
         <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -271,7 +269,6 @@
     <a href="https://app.soulcompass.online/#/privacy">Privacy policy</a>
     <a href="https://app.soulcompass.online/#/impressum">Impressum</a>
     <a href="mailto:contact@soulcompass.online">Contact</a>
-    <a href="https://www.instagram.com/" class="placeholder">Instagram [handle]</a>
   </nav>
   <p class="small" style="margin-top: var(--space-4)">Your data is yours: download it any time.</p>
   <p class="sign-off grit">Finally, make your moves.</p>

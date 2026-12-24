@@ -9,6 +9,7 @@
 
 // Your own finish line: 8 weeks from today, written into every [data-finish] spot. Nothing is saved or sent.
 ;(function () {
+  if (document.querySelector('#signup[hidden]')) return // sign-up isn't open yet, so no "start today" date
   var end = new Date()
   end.setDate(end.getDate() + 56)
   document.querySelectorAll('[data-finish]').forEach(function (el) {
