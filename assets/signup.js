@@ -47,6 +47,10 @@
       body: JSON.stringify({ first_name: name, email: email, consent: true, website: form.website.value, page: location.pathname }),
     })
       .then(function (response) {
+        if (response.status === 429) {
+          button.disabled = false
+          return say('So many people joined today that our emails are used up. Please try again tomorrow.', true)
+        }
         if (!response.ok) throw new Error(String(response.status))
         var done = document.createElement('div')
         done.className = 'form-done'
