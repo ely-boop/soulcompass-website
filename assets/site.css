@@ -444,7 +444,13 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
   --size-signature: clamp(56px, 14vw, 86px);
   --tilt-left: -2deg;
   --tilt-right: 2.5deg;
-  --route-num: clamp(96px, 26vw, 200px);
+  --route-num: clamp(96px, 26vw, 180px);
+  --route-column: clamp(56px, 15vw, 100px);
+  --size-turn: clamp(30px, 7.5vw, 40px);
+  --size-lesson: clamp(56px, 14vw, 72px);
+  --snapshot: #FBF8F0;
+  --ad-compass: clamp(300px, 46vw, 560px);
+  --ad-turn: 160s;
 }
 
 /* Cover hero: huge title with the big Soul Compass star cutting through it, cover lines around it */
@@ -483,30 +489,18 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 
 /* Pull quote + symptoms (the problem) */
 .pull { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: var(--size-statement); line-height: var(--line-statement); }
-.pull .mark { display: block; margin-top: var(--space-5); font-family: var(--font-display); font-style: normal; font-size: var(--size-mega); line-height: 0.6; color: var(--red); height: 0.45em; }
+.pull .mark { display: block; margin-top: var(--space-5); padding-top: 0.08em; box-sizing: content-box; font-family: var(--font-display); font-style: normal; font-size: var(--size-mega); line-height: 0.6; color: var(--red); height: 0.45em; }
 .symptoms { list-style: none; margin: 0; padding: 0; counter-reset: s; }
 .symptoms li { display: grid; grid-template-columns: var(--space-7) 1fr; gap: var(--space-3); padding-block: var(--space-4); border-top: 1px solid var(--paper-line); }
 .symptoms li::before { counter-increment: s; content: 'No. 0' counter(s); font-family: var(--font-mono); font-size: var(--size-mono); color: var(--red); padding-top: var(--space-1); }
 
-/* Bento: what you get */
-.poster.long { font-size: clamp(44px, 11vw, 104px); }
-.bento { display: grid; gap: var(--space-4); }
-.tile { position: relative; display: grid; gap: var(--space-3); align-content: end; min-height: 300px; padding: var(--space-5); border: 1px solid var(--line); overflow: hidden; }
-.tile .num { position: absolute; top: var(--space-4); right: var(--space-4); font-family: var(--font-display); font-size: var(--size-display-1); line-height: 0.8; color: transparent; -webkit-text-stroke: var(--ink-outline-thin) currentColor; }
-.tile h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--size-display-3); line-height: 1; text-transform: uppercase; }
-.tile p { color: var(--ink-soft); }
-.tile .stripe { position: absolute; top: 0; left: 0; right: 0; height: var(--space-2); }
-.tile.health { color: var(--health); } .tile.health .stripe { background: var(--health); }
-.tile.relationships { color: var(--relationships); } .tile.relationships .stripe { background: var(--relationships); }
-.tile.wealth { color: var(--wealth); } .tile.wealth .stripe { background: var(--wealth); }
-.tile h3 { color: var(--ink); }
-.tile.paper-tile { background-color: var(--paper); background-image: var(--paper-grain); border-color: var(--paper); }
-.tile.paper-tile h3 { color: var(--paper-ink); } .tile.paper-tile p { color: var(--paper-ink-soft); }
-.tile .halftone { position: absolute; inset: 0 0 auto auto; width: 60%; height: 55%; opacity: 0.35; -webkit-mask-image: linear-gradient(225deg, #000 20%, transparent 75%); mask-image: linear-gradient(225deg, #000 20%, transparent 75%); }
-@media (min-width: 900px) {
-  .bento { grid-template-columns: 1.2fr 1fr; grid-template-rows: auto auto; }
-  .bento .tile:first-child { grid-row: span 2; min-height: 560px; }
-}
+/* The big line above the 3 steps: a little more air, so the comma doesn't touch the outlined line */
+.poster.long { font-size: clamp(44px, 11vw, 104px); line-height: 1.14; }
+
+/* The bridge between the steps and the letter */
+.bridge { display: grid; gap: var(--space-5); justify-items: center; text-align: center; }
+.bridge .statement { max-width: 20em; text-wrap: balance; }
+.bridge .serif-lead { max-width: var(--width-text); text-wrap: balance; }
 
 /* Quote cards (testers), pinned at an angle */
 .quote-card { margin: 0; padding: var(--space-5); background-color: var(--paper); background-image: var(--paper-grain); color: var(--paper-ink); display: grid; gap: var(--space-3); box-shadow: 0 var(--edge) 0 var(--night-deep); }
@@ -515,26 +509,49 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 .quote-card .serif-lead { color: var(--red); }
 
 /* Route: the 3 steps as giant outlined numbers, staggered */
-.route { display: grid; gap: var(--space-5); }
-.route-step { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: end; }
-.route-step .n { font-family: var(--font-display); font-size: var(--route-num); line-height: 0.78; color: transparent; -webkit-text-stroke: var(--ink-outline) var(--moon); }
+.route { display: grid; gap: var(--space-7); }
+.route-step { display: grid; grid-template-columns: var(--route-column) 1fr; gap: var(--space-4); align-items: start; }
+.route-step .n { font-family: var(--font-display); font-size: var(--route-num); line-height: 0.86; color: transparent; -webkit-text-stroke: var(--ink-outline) var(--moon); }
 .route-step h3 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-weight: 400; font-size: var(--size-display-3); line-height: 1; text-transform: uppercase; }
 @media (min-width: 900px) {
-  .route-step:nth-child(2) { margin-left: 18%; }
-  .route-step:nth-child(3) { margin-left: 36%; }
+  .route-step { width: 60%; gap: var(--space-5); align-items: center; }
+  .route-step p { font-size: var(--size-lead); }
+  .route-step:nth-child(2) { margin-left: 20%; }
+  .route-step:nth-child(3) { margin-left: 40%; }
 }
 
-/* Editor's letter: serif body, drop cap, signature */
-.letter { max-width: 720px; margin-inline: auto; display: grid; gap: var(--space-5); }
-.letter p.body { font-family: var(--font-serif); font-size: var(--size-serif-lead); line-height: 1.3; color: var(--paper-ink); }
-.letter p.body:first-of-type::first-letter { float: left; margin: 0.06em var(--space-3) 0 0; font-family: var(--font-display); font-size: var(--size-dropcap); line-height: 0.8; color: var(--red); }
-.signature { font-family: var(--font-script); font-size: var(--size-signature); line-height: 1; color: var(--red); transform: rotate(var(--tilt-script)); }
+/* Editor's letter: photo on the side, serif body, drop cap, signature */
+.letter { max-width: 1000px; margin-inline: auto; display: grid; gap: var(--space-5); }
 .letter-head { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-2); border-block: 2px solid var(--paper-ink); }
+.letter-text { display: grid; gap: var(--space-5); }
+.letter p.body { font-family: var(--font-serif); font-size: var(--size-serif-lead); line-height: 1.3; color: var(--paper-ink); }
+.letter-text > p.body:first-of-type::first-letter { float: left; margin: 0.06em var(--space-3) 0 0; font-family: var(--font-display); font-size: var(--size-dropcap); line-height: 0.8; color: var(--red); }
+.letter p.turn { padding-top: var(--space-4); border-top: 2px solid var(--paper-ink); font-style: italic; font-size: var(--size-turn); line-height: 1.1; color: var(--red); }
+.block.paper .letter strong { font-weight: 400; color: var(--red); }
+.lessons { display: grid; gap: var(--space-5); margin: 0; padding: 0; list-style: none; counter-reset: lesson; }
+.lessons li { display: grid; grid-template-columns: var(--space-7) 1fr; gap: var(--space-4); counter-increment: lesson; }
+.lessons li::before { content: counter(lesson); font-family: var(--font-display); font-size: var(--size-lesson); line-height: 0.95; color: transparent; -webkit-text-stroke: var(--ink-outline) var(--red); }
+.snapshot { margin: 0; justify-self: center; width: min(100%, 300px); padding: var(--space-3) var(--space-3) var(--space-4); background: var(--snapshot); box-shadow: 0 var(--space-2) var(--space-5) var(--paper-line); transform: rotate(var(--tilt-left)); }
+.snapshot img { width: 100%; height: auto; }
+.snapshot figcaption { padding-top: var(--space-3); text-align: center; color: var(--paper-ink); }
+.signature { font-family: var(--font-script); font-size: var(--size-signature); line-height: 1; color: var(--red); transform: rotate(var(--tilt-script)); }
+.letter .actions { margin-top: var(--space-4); }
+@media (min-width: 900px) {
+  .letter { grid-template-columns: 300px 1fr; column-gap: var(--space-7); }
+  .letter-head, .letter > .poster { grid-column: 1 / -1; }
+  .snapshot { position: sticky; top: var(--space-6); align-self: start; margin-top: var(--space-4); }
+}
 
-/* Challenge ad (the red band on Home) */
-.ad { display: grid; gap: var(--space-5); align-items: center; }
-.ad .mega { color: transparent; -webkit-text-stroke: var(--ink-outline) var(--ink); }
+/* Challenge ad (the red band on Home): dots and a big compass at the edge */
+.ad { position: relative; display: grid; gap: var(--space-4); }
+.ad > .poster, .ad > .serif-lead { max-width: 720px; }
 .ad .button.primary { background: var(--ink); color: var(--text-on-ink); box-shadow: 0 var(--edge) 0 var(--red-shadow); }
-@media (min-width: 900px) { .ad { grid-template-columns: auto 1fr; column-gap: var(--space-7); } }
+.ad-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: var(--ink); }
+.ad-art .halftone { position: absolute; inset: 0 0 0 auto; width: 70%; opacity: 0.22; -webkit-mask-image: linear-gradient(270deg, #000, transparent); mask-image: linear-gradient(270deg, #000, transparent); }
+.ad-compass { position: absolute; right: calc(var(--ad-compass) * -0.45); top: calc(var(--ad-compass) * -0.35); width: var(--ad-compass); height: var(--ad-compass); fill: none; stroke: currentColor; stroke-width: 2; opacity: 0.32; animation: turn var(--ad-turn) linear infinite; }
+.ad-compass .ticks { stroke-width: 14; stroke-dasharray: 1.5 8.5; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (min-width: 900px) { .ad-compass { right: calc(var(--ad-compass) * -0.12); top: calc(50% - var(--ad-compass) / 2); opacity: 0.6; } }
 
+@media (prefers-reduced-motion: reduce) { .ad-compass { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
