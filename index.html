@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/old-links.js"></script>
+<script src="assets/film.js" defer></script>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -66,6 +67,19 @@
     <span>Health</span><i class="health"></i><span>Relationships</span><i class="relationships"></i><span>Attention</span><i class="attention"></i><span>Wealth</span><i class="wealth"></i>
     <span>Health</span><i class="health"></i><span>Relationships</span><i class="relationships"></i><span>Attention</span><i class="attention"></i><span>Wealth</span><i class="wealth"></i>
   </div></div>
+
+  <!-- The video. Nothing loads until someone taps play. -->
+  <section class="block night watch">
+    <div class="wrap stack">
+      <p class="mono red-text">Watch · 2:38</p>
+      <h2 class="poster grit">What is Soul Compass?</h2>
+      <div class="film">
+        <video src="videos/what-is-soul-compass.mp4" data-subtitles="videos/what-is-soul-compass.vtt" poster="assets/photos/what-is-soul-compass.webp" preload="none" playsinline aria-label="What is Soul Compass?"></video>
+        <button class="film-play" type="button" aria-label="Play the video, 2 minutes 38 seconds"><span class="film-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play</span></button>
+      </div>
+      <p class="film-note" role="status" hidden>The video didn't load. Check your internet and tap play again.</p>
+    </div>
+  </section>
 
   <!-- 2. The problem: pull quote on paper -->
   <section class="block paper" style="margin-top: var(--space-7)">

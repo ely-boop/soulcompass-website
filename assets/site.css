@@ -555,3 +555,13 @@ footer .sign-off { margin-top: var(--space-5); font-family: var(--font-display);
 
 @media (prefers-reduced-motion: reduce) { .ad-compass { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* The video on the home page */
+.watch .poster { margin-bottom: var(--space-3); }
+.film { position: relative; overflow: hidden; border-radius: var(--radius-btn); box-shadow: 0 var(--edge) 0 var(--red-shadow); }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--navy-900); }
+.film-play { position: absolute; inset: 0; display: grid; place-items: end; width: 100%; padding: var(--space-4); border: 0; background: none; cursor: pointer; }
+.film-play[hidden] { display: none; }
+.film-play:focus-visible { outline-offset: calc(var(--edge) * -1); }
+.film-badge { display: flex; align-items: center; gap: var(--space-2); min-height: var(--button-height); padding: 0 var(--space-5); border-radius: var(--radius-btn); background: var(--red); color: var(--ink); font-family: var(--font-display); font-size: var(--size-button); letter-spacing: var(--tracking-button); text-transform: uppercase; box-shadow: 0 var(--edge) 0 var(--red-shadow); }
+.film-badge svg { width: var(--space-5); height: var(--space-5); fill: currentColor; }
